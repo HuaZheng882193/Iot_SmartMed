@@ -4,16 +4,16 @@
  */
 
 import React, { useState, useEffect, useRef } from "react";
-import { 
-  Activity, 
-  Database, 
-  Network, 
-  Smartphone, 
-  AlertTriangle, 
-  MessageSquare, 
-  Box, 
-  Cpu, 
-  User, 
+import {
+  Activity,
+  Database,
+  Network,
+  Smartphone,
+  AlertTriangle,
+  MessageSquare,
+  Box,
+  Cpu,
+  User,
   GraduationCap,
   Play,
   RotateCcw,
@@ -78,9 +78,8 @@ const IoTCard: React.FC<IoTCardProps> = ({ component, onClick, isActive }) => {
     <motion.div
       whileHover={{ y: -4 }}
       onClick={onClick}
-      className={`cursor-pointer p-5 rounded-2xl border-2 transition-all duration-300 ${
-        isActive ? "border-blue-500 bg-blue-50/50 shadow-md" : "border-gray-100 bg-white hover:border-blue-200"
-      }`}
+      className={`cursor-pointer p-5 rounded-2xl border-2 transition-all duration-300 ${isActive ? "border-blue-500 bg-blue-50/50 shadow-md" : "border-gray-100 bg-white hover:border-blue-200"
+        }`}
     >
       <div className={`inline-flex items-center space-x-1.5 px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wider mb-3 ${getLayerColor(component.layer)}`}>
         {getLayerIcon(component.layer)}
@@ -149,7 +148,7 @@ const SimulationGame = () => {
       <div className="absolute top-0 right-0 p-4 opacity-10">
         <Activity size={120} />
       </div>
-      
+
       <div className="relative z-10">
         <h2 className="text-xl font-bold mb-6 flex items-center">
           <Play size={20} className="mr-2 text-blue-400" />
@@ -159,7 +158,7 @@ const SimulationGame = () => {
         {status === 'idle' ? (
           <div className="text-center py-10">
             <p className="text-gray-400 mb-6">准备好测试你对智慧医疗系统的理解了吗？</p>
-            <button 
+            <button
               onClick={() => setStatus('playing')}
               className="bg-blue-600 hover:bg-blue-500 px-8 py-3 rounded-xl font-bold transition-colors shadow-lg shadow-blue-900/40"
             >
@@ -180,13 +179,12 @@ const SimulationGame = () => {
                   key={i}
                   disabled={status !== 'playing'}
                   onClick={() => handleOption(i)}
-                  className={`w-full text-left p-4 rounded-xl border transition-all ${
-                    status === 'playing' 
-                      ? "border-gray-700 hover:border-blue-500 bg-gray-800" 
-                      : i === challenges[level].correct 
+                  className={`w-full text-left p-4 rounded-xl border transition-all ${status === 'playing'
+                      ? "border-gray-700 hover:border-blue-500 bg-gray-800"
+                      : i === challenges[level].correct
                         ? "border-green-500 bg-green-500/10 text-green-400"
                         : "border-red-500 bg-red-500/10 text-red-400 opacity-50"
-                  }`}
+                    }`}
                 >
                   {opt}
                 </button>
@@ -196,7 +194,7 @@ const SimulationGame = () => {
             {status !== 'playing' && (
               <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} className="p-4 rounded-xl bg-blue-500/10 border border-blue-500/30">
                 <p className="text-sm text-blue-300 font-medium">{feedback}</p>
-                <button 
+                <button
                   onClick={nextChallenge}
                   className="mt-4 flex items-center text-sm font-bold text-white bg-blue-600 px-4 py-2 rounded-lg"
                 >
@@ -225,7 +223,7 @@ const AIConsultant = () => {
 
   const handleSend = async () => {
     if (!input.trim() || isLoading) return;
-    
+
     const userMsg = input.trim();
     setMessages(prev => [...prev, { role: 'user', content: userMsg }]);
     setInput("");
@@ -241,76 +239,76 @@ const AIConsultant = () => {
     }
   };
 
-  return (
-    <div className="bg-white rounded-2xl border border-gray-100 shadow-sm flex flex-col h-[600px]">
-      <div className="p-4 border-b border-gray-50 flex items-center justify-between">
-        <div className="flex items-center space-x-2">
-          <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
-            <Stethoscope size={18} />
-          </div>
-          <span className="font-bold text-gray-800">智慧医疗AI导学</span>
-        </div>
-        <div className="flex space-x-1">
-          <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
-          <span className="text-[10px] font-bold text-gray-400">专家在线</span>
-        </div>
-      </div>
+  // return (
+  // <div className="bg-white rounded-2xl border border-gray-100 shadow-sm flex flex-col h-[600px]">
+  //   <div className="p-4 border-b border-gray-50 flex items-center justify-between">
+  //     <div className="flex items-center space-x-2">
+  //       <div className="w-8 h-8 rounded-full bg-blue-100 flex items-center justify-center text-blue-600">
+  //         <Stethoscope size={18} />
+  //       </div>
+  //       <span className="font-bold text-gray-800">智慧医疗AI导学</span>
+  //     </div>
+  //     <div className="flex space-x-1">
+  //       <div className="w-2 h-2 rounded-full bg-green-500 animate-pulse" />
+  //       <span className="text-[10px] font-bold text-gray-400">专家在线</span>
+  //     </div>
+  //   </div>
 
-      <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50/50">
-        {messages.length === 0 && (
-          <div className="text-center py-10">
-            <div className="inline-block p-4 bg-white rounded-2xl shadow-sm border border-gray-100">
-              <p className="text-sm text-gray-500 mb-2">欢迎来到物联网课堂！</p>
-              <p className="text-xs text-gray-400">你可以问我：什么是MQTT？液位传感器怎么工作的？</p>
-            </div>
-          </div>
-        )}
-        {messages.map((m, i) => (
-          <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-            <div className={`max-w-[85%] p-3 rounded-2xl text-sm ${
-              m.role === 'user' 
-                ? 'bg-blue-600 text-white rounded-tr-none shadow-sm' 
-                : 'bg-white text-gray-800 border border-gray-100 rounded-tl-none shadow-sm'
-            }`}>
-              {m.content}
-            </div>
-          </div>
-        ))}
-        {isLoading && (
-          <div className="flex justify-start">
-            <div className="bg-white p-3 rounded-2xl text-gray-400 border border-gray-100 flex items-center space-x-2">
-              <div className="flex space-x-1">
-                <div className="w-1.5 h-1.5 bg-gray-300 rounded-full animate-bounce" />
-                <div className="w-1.5 h-1.5 bg-gray-300 rounded-full animate-bounce delay-75" />
-                <div className="w-1.5 h-1.5 bg-gray-300 rounded-full animate-bounce delay-150" />
-              </div>
-              <span className="text-xs">思考中...</span>
-            </div>
-          </div>
-        )}
-      </div>
+  //   <div ref={scrollRef} className="flex-1 overflow-y-auto p-4 space-y-4 bg-gray-50/50">
+  //     {messages.length === 0 && (
+  //       <div className="text-center py-10">
+  //         <div className="inline-block p-4 bg-white rounded-2xl shadow-sm border border-gray-100">
+  //           <p className="text-sm text-gray-500 mb-2">欢迎来到物联网课堂！</p>
+  //           <p className="text-xs text-gray-400">你可以问我：什么是MQTT？液位传感器怎么工作的？</p>
+  //         </div>
+  //       </div>
+  //     )}
+  //     {messages.map((m, i) => (
+  //       <div key={i} className={`flex ${m.role === 'user' ? 'justify-end' : 'justify-start'}`}>
+  //         <div className={`max-w-[85%] p-3 rounded-2xl text-sm ${
+  //           m.role === 'user' 
+  //             ? 'bg-blue-600 text-white rounded-tr-none shadow-sm' 
+  //             : 'bg-white text-gray-800 border border-gray-100 rounded-tl-none shadow-sm'
+  //         }`}>
+  //           {m.content}
+  //         </div>
+  //       </div>
+  //     ))}
+  //     {isLoading && (
+  //       <div className="flex justify-start">
+  //         <div className="bg-white p-3 rounded-2xl text-gray-400 border border-gray-100 flex items-center space-x-2">
+  //           <div className="flex space-x-1">
+  //             <div className="w-1.5 h-1.5 bg-gray-300 rounded-full animate-bounce" />
+  //             <div className="w-1.5 h-1.5 bg-gray-300 rounded-full animate-bounce delay-75" />
+  //             <div className="w-1.5 h-1.5 bg-gray-300 rounded-full animate-bounce delay-150" />
+  //           </div>
+  //           <span className="text-xs">思考中...</span>
+  //         </div>
+  //       </div>
+  //     )}
+  //   </div>
 
-      <div className="p-4 bg-white border-t border-gray-50">
-        <div className="relative flex items-center">
-          <input
-            type="text"
-            value={input}
-            onChange={(e) => setInput(e.target.value)}
-            onKeyDown={(e) => e.key === 'Enter' && handleSend()}
-            placeholder="向AI专家提问相关物联网知识..."
-            className="w-full pl-4 pr-12 py-3 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-blue-500 transition-all"
-          />
-          <button 
-            onClick={handleSend}
-            disabled={!input.trim() || isLoading}
-            className="absolute right-2 p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors disabled:opacity-30"
-          >
-            <MessageSquare size={20} />
-          </button>
-        </div>
-      </div>
-    </div>
-  );
+  //   <div className="p-4 bg-white border-t border-gray-50">
+  //     <div className="relative flex items-center">
+  //       <input
+  //         type="text"
+  //         value={input}
+  //         onChange={(e) => setInput(e.target.value)}
+  //         onKeyDown={(e) => e.key === 'Enter' && handleSend()}
+  //         placeholder="向AI专家提问相关物联网知识..."
+  //         className="w-full pl-4 pr-12 py-3 bg-gray-50 border-none rounded-xl text-sm focus:ring-2 focus:ring-blue-500 transition-all"
+  //       />
+  //       <button 
+  //         onClick={handleSend}
+  //         disabled={!input.trim() || isLoading}
+  //         className="absolute right-2 p-2 text-blue-600 hover:bg-blue-50 rounded-lg transition-colors disabled:opacity-30"
+  //       >
+  //         <MessageSquare size={20} />
+  //       </button>
+  //     </div>
+  //   </div>
+  // </div>
+  // );
 };
 
 // --- Main App ---
@@ -334,12 +332,12 @@ export default function App() {
                 </h2>
                 <span className="text-xs font-semibold text-gray-400">点击卡片探索细节</span>
               </div>
-              
+
               <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
                 {IOT_COMPONENTS.map(comp => (
-                  <IoTCard 
-                    key={comp.id} 
-                    component={comp} 
+                  <IoTCard
+                    key={comp.id}
+                    component={comp}
                     onClick={() => setSelectedComponent(comp)}
                     isActive={selectedComponent?.id === comp.id}
                   />
@@ -368,7 +366,7 @@ export default function App() {
                       <p className="text-lg text-gray-600 mb-6 font-medium leading-relaxed">
                         {selectedComponent.description}
                       </p>
-                      
+
                       <div className="space-y-4">
                         <div className="flex items-center space-x-2 text-blue-600">
                           <CheckCircle2 size={20} />
@@ -402,30 +400,33 @@ export default function App() {
               )}
             </AnimatePresence>
 
-            <section className="grid grid-cols-1 md:grid-cols-2 gap-8">
+            <section>
               <SimulationGame />
-              {/* Optional: Add a simple data visualization placeholder here if needed */}
-              <div className="bg-white p-8 rounded-2xl border border-gray-100 flex flex-col justify-center items-center text-center">
-                <Network size={48} className="text-blue-200 mb-4" />
-                <h3 className="text-lg font-bold text-gray-800">物联网拓扑图</h3>
-                <p className="text-sm text-gray-400 mt-2">
-                  感知层收集身信号，网络层上传云端，应用层反馈医生。
-                  这是一个闭环的生命守护系统。
-                </p>
-                <div className="mt-6 flex space-x-4 opacity-40">
-                   <div className="w-12 h-1 bg-gray-300 rounded" />
-                   <div className="w-12 h-1 bg-gray-300 rounded" />
-                   <div className="w-12 h-1 bg-gray-300 rounded" />
-                </div>
-              </div>
             </section>
           </div>
 
-          {/* Right Column: AI Assistant */}
+          {/* Right Column: System Overview & AI Assistant */}
           <div className="lg:col-span-4">
-            <div className="sticky top-8">
+            <div className="sticky top-8 space-y-8">
+              {/* Image Module / Topology Map */}
+              <div className="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm flex flex-col justify-center items-center text-center">
+                <div className="p-4 bg-blue-50 rounded-2xl mb-4">
+                  <Network size={40} className="text-blue-600" />
+                </div>
+                <h3 className="text-lg font-bold text-gray-800">物联网拓扑图</h3>
+                <p className="text-sm text-gray-500 mt-2 leading-relaxed">
+                  感知层收集身信号，网络层上传云端，应用层反馈医生。
+                  这是一个闭环的生命守护系统。
+                </p>
+                <div className="mt-6 flex space-x-3 opacity-40">
+                  <div className="w-10 h-1 bg-blue-200 rounded-full" />
+                  <div className="w-10 h-1 bg-green-200 rounded-full" />
+                  <div className="w-10 h-1 bg-purple-200 rounded-full" />
+                </div>
+              </div>
+
               <AIConsultant />
-              
+
               <div className="mt-8 bg-gradient-to-br from-blue-600 to-blue-800 rounded-2xl p-6 text-white shadow-xl shadow-blue-200">
                 <h3 className="font-bold flex items-center mb-2">
                   <GraduationCap size={20} className="mr-2" />
